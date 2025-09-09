@@ -1,0 +1,17 @@
+{
+  "name": "gt-products-api",
+  "version": "1.0.0",
+  "description": "Laboratory Activity 1: Node.js Fundamentals - Payo, Ken Demetri B.",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.2.2",
+    "express": "^5.1.0"
+  }
+}

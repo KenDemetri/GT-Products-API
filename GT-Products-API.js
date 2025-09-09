@@ -5,19 +5,19 @@ const port = 3000;
 
 app.use(express.json());
 
-let products = [
+let post = [
     { id: 1, name: "Laptop", price: 1000 },
     { id: 2, name: "Smartphone", price: 500 },
     { id: 3, name: "Tablet", price: 300 }
 ];
 
-app.get('/products', (req, res) => {
-    res.json(products);
+app.get('/post', (req, res) => {
+    res.json(post);
 });
 
-app.get('/products/:id', (req, res) => {
+app.get('/post/:id', (req, res) => {
     const id = parseInt(req.params.id);
-    const product = products.find(p => p.id === id);
+    const product = post.find(p => p.id === id);
 
     if (!product) {
         return res.status(404).json({ message: "Product not found" });
@@ -25,8 +25,8 @@ app.get('/products/:id', (req, res) => {
     res.json(product);
 });
 
-app.post('/products', (req, res) => {
-    const newId = Math.max(...products.map(p => p.id)) + 1;
+app.post('/post', (req, res) => {
+    const newId = Math.max(...post.map(p => p.id)) + 1;
 
     const newProduct = {
         id: newId,
@@ -34,33 +34,33 @@ app.post('/products', (req, res) => {
         price: req.body.price
     };
 
-    products.push(newProduct);
+    post.push(newProduct);
     res.status(201).json(newProduct);
 });
 
-app.put('/products/:id', (req, res) => {
+app.put('/post/:id', (req, res) => {
     const id = parseInt(req.params.id);
-    const productIndex = products.findIndex(p => p.id === id);
+    const productIndex = post.findIndex(p => p.id === id);
 
     if (productIndex === -1) {
         return res.status(404).json({ message: "Product not found" });
     }
 
-    products[productIndex].name = req.body.name;
-    products[productIndex].price = req.body.price;
+    post[productIndex].name = req.body.name;
+    post[productIndex].price = req.body.price;
 
-    res.status(200).json(products[productIndex]);
+    res.status(200).json(post[productIndex]);
 });
 
-app.delete('/products/:id', (req, res) => {
+app.delete('/post/:id', (req, res) => {
     const id = parseInt(req.params.id);
-    const productIndex = products.findIndex(p => p.id === id);
+    const productIndex = post.findIndex(p => p.id === id);
 
     if (productIndex === -1) {
         return res.status(404).json({ message: "Product not found" });
     }
 
-    products.splice(productIndex, 1);
+    post.splice(productIndex, 1);
     res.status(204).send();
 });
 
