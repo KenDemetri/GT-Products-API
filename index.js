@@ -1,9 +1,16 @@
 import express from 'express';
+import morgan from 'morgan';
 import postRoutes from './src/routes/post.routes.js';
 import commentRoutes from './src/routes/comment.routes.js';
+import config from './src/config/index.js';
 
 const app = express();
-const port = 3000;
+const port = config.port;
+const nodeEnv = config.nodeEnv;
+
+if (nodeEnv === 'development') {
+    app.use(morgan('dev')); // or 'combined', 'tiny', etc.
+}
 
 app.use(express.json());
 
@@ -30,13 +37,11 @@ app.get('/products/:id', (req, res) => {
 
 app.post('/products', (req, res) => {
     const newId = Math.max(...products.map(p => p.id)) + 1;
-
     const newProduct = {
         id: newId,
         name: req.body.name,
         price: req.body.price
     };
-
     products.push(newProduct);
     res.status(201).json(newProduct);
 });
@@ -68,10 +73,7 @@ app.delete('/products/:id', (req, res) => {
 });
 // --- End Products routes ---
 
-// Mount the post routes
 app.use('/posts', postRoutes);
-
-// Mount the comment routes
 app.use('/comments', commentRoutes);
 
 app.listen(port, () => {
