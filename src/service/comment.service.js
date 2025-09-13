@@ -1,20 +1,25 @@
-let comments = [
-    { id: 1, text: "Nice post!", postId: 1 },
-    { id: 2, text: "Thanks for sharing.", postId: 1 },
-    { id: 3, text: "Interesting!", postId: 2 }
-];
+// src/service/comment.service.js
+import pool from "../config/db.js";
 
-export function getAllComments() {
-    return comments;
-}
+export const getAllComments = async () => {
+  const [comments] = await pool.query("SELECT * FROM comments");
+  return comments;
+};
 
-export function getCommentsByPostId(postId) {
-    return comments.filter(comment => comment.postId === postId);
-}
+export const getCommentById = async (id) => {
+  const [rows] = await pool.query("SELECT * FROM comments WHERE id = ?", [id]);
+  return rows[0] || null;
+};
 
-export function createComment(postId, data) {
-    const newId = comments.length ? Math.max(...comments.map(c => c.id)) + 1 : 1;
-    const newComment = { id: newId, postId, ...data };
-    comments.push(newComment);
-    return newComment;
-}
+export const createComment = async ({ post_id, content }) => {
+  const [result] = await pool.query(
+    "INSERT INTO comments (post_id, content) VALUES (?, ?)",
+    [post_id, content]
+  );
+  return getCommentById(result.insertId);
+};
+
+export const deleteComment = async (id) => {
+  const [result] = await pool.query("DELETE FROM comments WHERE id = ?", [id]);
+  return result.affectedRows > 0;
+};

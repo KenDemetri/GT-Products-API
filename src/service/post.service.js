@@ -1,41 +1,48 @@
-let posts = [
-    { id: 1, title: "First Post", content: "Hello World!" },
-    { id: 2, title: "Second Post", content: "Another post." }
-];
+// src/service/post.service.js
+import pool from "../config/db.js";
 
-export function getAllPosts() {
-    return posts;
-}
+export const getAllPosts = async () => {
+  const [posts] = await pool.query("SELECT * FROM posts");
+  return posts;
+};
 
-export function getPostById(id) {
-    return posts.find(post => post.id === id);
-}
+export const getPostById = async (id) => {
+  const [rows] = await pool.query("SELECT * FROM posts WHERE id = ?", [id]);
+  return rows[0] || null;
+};
 
-export function createPost(data) {
-    const newId = posts.length ? Math.max(...posts.map(p => p.id)) + 1 : 1;
-    const newPost = { id: newId, ...data };
-    posts.push(newPost);
-    return newPost;
-}
+export const createPost = async ({ title, content }) => {
+  const [result] = await pool.query(
+    "INSERT INTO posts (title, content) VALUES (?, ?)",
+    [title, content]
+  );
+  return getPostById(result.insertId);
+};
 
-export function updatePost(id, data) {
-    const idx = posts.findIndex(post => post.id === id);
-    if (idx === -1) return null;
-    posts[idx] = { ...posts[idx], ...data };
-    return posts[idx];
-}
+export const updatePost = async (id, { title, content }) => {
+  const [result] = await pool.query(
+    "UPDATE posts SET title = ?, content = ? WHERE id = ?",
+    [title, content, id]
+  );
+  return result.affectedRows > 0 ? getPostById(id) : null;
+};
 
-export function deletePost(id) {
-    const idx = posts.findIndex(post => post.id === id);
-    if (idx === -1) return false;
-    posts.splice(idx, 1);
-    return true;
-}
+export const partiallyUpdatePost = async (id, updates) => {
+  const fields = Object.keys(updates);
+  const values = Object.values(updates);
 
-// PATCH: partial update
-export function patchPost(id, data) {
-    const idx = posts.findIndex(post => post.id === id);
-    if (idx === -1) return null;
-    posts[idx] = { ...posts[idx], ...data };
-    return posts[idx];
-}
+  if (fields.length === 0) return getPostById(id);
+
+  const setClause = fields.map((f) => `${f} = ?`).join(", ");
+  const [result] = await pool.query(
+    `UPDATE posts SET ${setClause} WHERE id = ?`,
+    [...values, id]
+  );
+
+  return result.affectedRows > 0 ? getPostById(id) : null;
+};
+
+export const deletePost = async (id) => {
+  const [result] = await pool.query("DELETE FROM posts WHERE id = ?", [id]);
+  return result.affectedRows > 0;
+};

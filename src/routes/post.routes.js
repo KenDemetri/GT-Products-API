@@ -1,20 +1,21 @@
-import express from 'express';
+// src/routes/post.routes.js
+import express from "express";
 import {
-    getPosts,
-    getPost,
-    createNewPost,
-    updateExistingPost,
-    deleteExistingPost,
-    patchExistingPost
-} from '../controller/post.controller.js';
+  getPosts,
+  getPost,
+  createNewPost,
+  updateExistingPost,
+  patchExistingPost,
+  deleteExistingPost,
+} from "../controller/post.controller.js";
 
 const router = express.Router();
 
-router.get('/', getPosts);
-router.get('/:id', getPost);
-router.post('/', createNewPost);
-router.put('/:id', updateExistingPost);
-router.delete('/:id', deleteExistingPost);
-router.patch('/:id', patchExistingPost); // PATCH endpoint
+router.get("/", getPosts);
+router.get("/:id", getPost);
+router.post("/", createNewPost);
+router.put("/:id", updateExistingPost);
+router.patch("/:id", patchExistingPost);
+router.delete("/:id", deleteExistingPost);
 
 export default router;
