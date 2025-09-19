@@ -6,6 +6,7 @@ import { testConnection } from "./src/config/db.js";
 
 import postRoutes from "./src/routes/post.routes.js";
 import commentRoutes from "./src/routes/comment.routes.js";
+import userRoutes from "./src/routes/user.routes.js"; // <-- import user routes
 
 const app = express();
 const port = config.port;
@@ -14,7 +15,7 @@ const nodeEnv = config.nodeEnv;
 if (nodeEnv === "development") app.use(morgan("dev"));
 app.use(express.json());
 
-// Dummy products routes (kept from your original code)
+// Dummy products routes
 let products = [
   { id: 1, name: "Laptop", price: 1000 },
   { id: 2, name: "Smartphone", price: 500 },
@@ -52,6 +53,7 @@ app.delete("/products/:id", (req, res) => {
 // API routes
 app.use("/posts", postRoutes);
 app.use("/comments", commentRoutes);
+app.use("/api/users", userRoutes); // <-- mount user routes
 
 // Start server
 app.listen(port, () => {

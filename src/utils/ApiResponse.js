@@ -1,11 +1,7 @@
-// src/utils/ApiResponse.js
-class ApiResponse {
-  constructor(statusCode, data, message = "Success") {
-    this.statusCode = statusCode;
-    this.data = data;
-    this.message = message;
-    this.success = statusCode < 400; // success = true if < 400
-  }
+export class ApiResponse {
+    constructor(success, message, data = null) {
+        this.success = success;
+        this.message = message;
+        this.data = data;
+    }
 }
-
-export { ApiResponse };

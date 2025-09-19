@@ -1,10 +1,6 @@
-// src/utils/ApiError.js
-class ApiError extends Error {
-  constructor(statusCode, message = "Something went wrong") {
-    super(message);
-    this.statusCode = statusCode;
-    this.success = false;
-  }
+export class ApiError extends Error {
+    constructor(statusCode, message) {
+        super(message);
+        this.statusCode = statusCode;
+    }
 }
-
-export { ApiError };

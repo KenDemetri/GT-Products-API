@@ -1,48 +1,32 @@
-// src/service/post.service.js
-import pool from "../config/db.js";
+import db from '../config/db.js';
+import { ApiError } from '../utils/ApiError.js';
 
-export const getAllPosts = async () => {
-  const [posts] = await pool.query("SELECT * FROM posts");
-  return posts;
-};
+export async function createPost(postData) {
+    try {
+        const [result] = await db.query(
+            'INSERT INTO posts (title, content, authorId) VALUES (?, ?, ?)',
+            [postData.title, postData.content, postData.authorId]
+        );
+        return await getPostById(result.insertId);
+    } catch (err) {
+        if (err.code === 'ER_NO_REFERENCED_ROW_2') {
+            throw new ApiError(400, 'Invalid author ID. User does not exist.');
+        }
+        throw err;
+    }
+}
 
-export const getPostById = async (id) => {
-  const [rows] = await pool.query("SELECT * FROM posts WHERE id = ?", [id]);
-  return rows[0] || null;
-};
+export async function getPostById(id) {
+    const [rows] = await db.query('SELECT * FROM posts WHERE id = ?', [id]);
+    if (rows.length === 0) throw new ApiError(404, 'Post not found');
+    return rows[0];
+}
 
-export const createPost = async ({ title, content }) => {
-  const [result] = await pool.query(
-    "INSERT INTO posts (title, content) VALUES (?, ?)",
-    [title, content]
-  );
-  return getPostById(result.insertId);
-};
-
-export const updatePost = async (id, { title, content }) => {
-  const [result] = await pool.query(
-    "UPDATE posts SET title = ?, content = ? WHERE id = ?",
-    [title, content, id]
-  );
-  return result.affectedRows > 0 ? getPostById(id) : null;
-};
-
-export const partiallyUpdatePost = async (id, updates) => {
-  const fields = Object.keys(updates);
-  const values = Object.values(updates);
-
-  if (fields.length === 0) return getPostById(id);
-
-  const setClause = fields.map((f) => `${f} = ?`).join(", ");
-  const [result] = await pool.query(
-    `UPDATE posts SET ${setClause} WHERE id = ?`,
-    [...values, id]
-  );
-
-  return result.affectedRows > 0 ? getPostById(id) : null;
-};
-
-export const deletePost = async (id) => {
-  const [result] = await pool.query("DELETE FROM posts WHERE id = ?", [id]);
-  return result.affectedRows > 0;
-};
+export async function getAllPosts() {
+    const [rows] = await db.query(`
+        SELECT p.id, p.title, p.content, u.username AS authorUsername, u.email AS authorEmail
+        FROM posts p
+        JOIN users u ON p.authorId = u.id
+    `);
+    return rows;
+}

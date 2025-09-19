@@ -1,22 +1,12 @@
-// src/config/index.js
 import dotenv from "dotenv";
-import { fileURLToPath } from "url";
-import { dirname, join } from "path";
+dotenv.config();
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = dirname(__filename);
+import db from "./db.js";
 
-// Load .env from project root
-dotenv.config({ path: join(__dirname, "../../.env") });
-
-export default {
+const config = {
   port: process.env.PORT || 3000,
   nodeEnv: process.env.NODE_ENV || "development",
-  db: {
-    host: process.env.DB_HOST,
-    user: process.env.DB_USER,
-    password: process.env.DB_PASSWORD,
-    database: process.env.DB_DATABASE,
-    port: process.env.DB_PORT || 3306,
-  },
+  db
 };
+
+export default config;
