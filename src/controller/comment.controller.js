@@ -8,7 +8,8 @@ import {
 
 export const getComments = async (req, res) => {
   try {
-    res.json(await getAllComments());
+    const comments = await getAllComments();
+    res.json(comments);
   } catch (error) {
     res.status(500).json({ message: "Error retrieving comments", error: error.message });
   }
@@ -26,7 +27,12 @@ export const getComment = async (req, res) => {
 
 export const createNewComment = async (req, res) => {
   try {
-    const newComment = await createComment(req.body);
+    const { post_id, author_id, content } = req.body;
+    if (!post_id || !author_id || !content) {
+      return res.status(400).json({ message: "post_id, author_id, and content are required" });
+    }
+
+    const newComment = await createComment({ post_id, author_id, content });
     res.status(201).json(newComment);
   } catch (error) {
     res.status(500).json({ message: "Error creating comment", error: error.message });

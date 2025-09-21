@@ -1,5 +1,5 @@
 // src/routes/comment.routes.js
-import express from "express";
+import { Router } from "express";
 import {
   getComments,
   getComment,
@@ -7,7 +7,7 @@ import {
   deleteExistingComment,
 } from "../controller/comment.controller.js";
 
-const router = express.Router();
+const router = Router();
 
 router.get("/", getComments);
 router.get("/:id", getComment);

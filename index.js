@@ -6,7 +6,7 @@ import { testConnection } from "./src/config/db.js";
 
 import postRoutes from "./src/routes/post.routes.js";
 import commentRoutes from "./src/routes/comment.routes.js";
-import userRoutes from "./src/routes/user.routes.js"; // <-- import user routes
+import userRoutes from "./src/routes/user.routes.js";
 
 const app = express();
 const port = config.port;
@@ -22,27 +22,27 @@ let products = [
   { id: 3, name: "Tablet", price: 300 },
 ];
 
-app.get("/products", (req, res) => res.json(products));
-app.get("/products/:id", (req, res) => {
+app.get("/api/products", (req, res) => res.json(products));
+app.get("/api/products/:id", (req, res) => {
   const id = parseInt(req.params.id);
   const product = products.find((p) => p.id === id);
   if (!product) return res.status(404).json({ message: "Product not found" });
   res.json(product);
 });
-app.post("/products", (req, res) => {
+app.post("/api/products", (req, res) => {
   const newId = Math.max(...products.map((p) => p.id)) + 1;
   const newProduct = { id: newId, ...req.body };
   products.push(newProduct);
   res.status(201).json(newProduct);
 });
-app.put("/products/:id", (req, res) => {
+app.put("/api/products/:id", (req, res) => {
   const id = parseInt(req.params.id);
   const idx = products.findIndex((p) => p.id === id);
   if (idx === -1) return res.status(404).json({ message: "Product not found" });
   products[idx] = { ...products[idx], ...req.body };
   res.json(products[idx]);
 });
-app.delete("/products/:id", (req, res) => {
+app.delete("/api/products/:id", (req, res) => {
   const id = parseInt(req.params.id);
   const idx = products.findIndex((p) => p.id === id);
   if (idx === -1) return res.status(404).json({ message: "Product not found" });
@@ -51,9 +51,9 @@ app.delete("/products/:id", (req, res) => {
 });
 
 // API routes
-app.use("/posts", postRoutes);
-app.use("/comments", commentRoutes);
-app.use("/api/users", userRoutes); // <-- mount user routes
+app.use("/api/posts", postRoutes);
+app.use("/api/comments", commentRoutes);
+app.use("/api/users", userRoutes);
 
 // Start server
 app.listen(port, () => {

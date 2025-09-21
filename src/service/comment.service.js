@@ -1,25 +1,47 @@
 // src/service/comment.service.js
-import pool from "../config/db.js";
+import db from "../config/db.js";
+import { ApiError } from "../utils/ApiError.js";
 
-export const getAllComments = async () => {
-  const [comments] = await pool.query("SELECT * FROM comments");
-  return comments;
-};
+export async function createComment({ post_id, author_id, content }) {
+  try {
+    const [result] = await db.query(
+      "INSERT INTO comments (post_id, author_id, content) VALUES (?, ?, ?)",
+      [post_id, author_id, content]
+    );
+    return await getCommentById(result.insertId);
+  } catch (err) {
+    throw new ApiError(500, err.message);
+  }
+}
 
-export const getCommentById = async (id) => {
-  const [rows] = await pool.query("SELECT * FROM comments WHERE id = ?", [id]);
-  return rows[0] || null;
-};
-
-export const createComment = async ({ post_id, content }) => {
-  const [result] = await pool.query(
-    "INSERT INTO comments (post_id, content) VALUES (?, ?)",
-    [post_id, content]
+export async function getCommentById(id) {
+  const [rows] = await db.query(
+    `SELECT c.id, c.content, c.created_at, 
+            u.username AS authorUsername, 
+            p.title AS postTitle
+     FROM comments c
+     JOIN users u ON c.author_id = u.id
+     JOIN posts p ON c.post_id = p.id
+     WHERE c.id = ?`,
+    [id]
   );
-  return getCommentById(result.insertId);
-};
+  if (rows.length === 0) throw new ApiError(404, "Comment not found");
+  return rows[0];
+}
 
-export const deleteComment = async (id) => {
-  const [result] = await pool.query("DELETE FROM comments WHERE id = ?", [id]);
+export async function getAllComments() {
+  const [rows] = await db.query(
+    `SELECT c.id, c.content, c.created_at, 
+            u.username AS authorUsername, 
+            p.title AS postTitle
+     FROM comments c
+     JOIN users u ON c.author_id = u.id
+     JOIN posts p ON c.post_id = p.id`
+  );
+  return rows;
+}
+
+export async function deleteComment(id) {
+  const [result] = await db.query("DELETE FROM comments WHERE id = ?", [id]);
   return result.affectedRows > 0;
-};
+}
