@@ -1,4 +1,3 @@
-// src/controllers/user.controller.js
 import { createUser as createUserService, getUserById as getUserByIdService, getAllUsers as getAllUsersService } from '../service/user.service.js';
 import { ApiResponse } from '../utils/ApiResponse.js';
 import asyncHandler from '../utils/asyncHandler.js';

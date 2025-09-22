@@ -1,4 +1,3 @@
-// index.js
 import express from "express";
 import morgan from "morgan";
 import config from "./src/config/index.js";
@@ -15,7 +14,6 @@ const nodeEnv = config.nodeEnv;
 if (nodeEnv === "development") app.use(morgan("dev"));
 app.use(express.json());
 
-// Dummy products routes
 let products = [
   { id: 1, name: "Laptop", price: 1000 },
   { id: 2, name: "Smartphone", price: 500 },
@@ -50,12 +48,10 @@ app.delete("/api/products/:id", (req, res) => {
   res.status(204).send();
 });
 
-// API routes
 app.use("/api/posts", postRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/users", userRoutes);
 
-// Start server
 app.listen(port, () => {
   console.log(`🚀 Server running on http://localhost:${port}`);
   testConnection();

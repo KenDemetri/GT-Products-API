@@ -1,4 +1,3 @@
-// src/routes/comment.routes.js
 import { Router } from "express";
 import {
   getComments,

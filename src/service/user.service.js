@@ -1,4 +1,3 @@
-// src/services/user.service.js
 import db from '../config/db.js';
 import { ApiError } from '../utils/ApiError.js';
 

@@ -1,4 +1,3 @@
-// src/service/comment.service.js
 import db from "../config/db.js";
 import { ApiError } from "../utils/ApiError.js";
 
