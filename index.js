@@ -1,3 +1,5 @@
+import dotenv from 'dotenv';
+dotenv.config();
 import express from "express";
 import morgan from "morgan";
 import config from "./src/config/index.js";
@@ -7,6 +9,7 @@ import postRoutes from "./src/routes/post.routes.js";
 import commentRoutes from "./src/routes/comment.routes.js";
 import userRoutes from "./src/routes/user.routes.js";
 import authRoutes from "./src/routes/auth.routes.js";
+import { errorHandler } from './src/middlewares/errorHandler.middleware.js';
 
 const app = express();
 const port = config.port;
@@ -53,6 +56,9 @@ app.use("/api/posts", postRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/users", userRoutes);
+
+// Centralized error handler (last middleware)
+app.use(errorHandler);
 
 app.listen(port, () => {
   console.log(`🚀 Server running on http://localhost:${port}`);
