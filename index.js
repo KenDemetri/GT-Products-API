@@ -6,6 +6,7 @@ import { testConnection } from "./src/config/db.js";
 import postRoutes from "./src/routes/post.routes.js";
 import commentRoutes from "./src/routes/comment.routes.js";
 import userRoutes from "./src/routes/user.routes.js";
+import authRoutes from "./src/routes/auth.routes.js";
 
 const app = express();
 const port = config.port;
@@ -49,6 +50,7 @@ app.delete("/api/products/:id", (req, res) => {
 });
 
 app.use("/api/posts", postRoutes);
+app.use("/api/auth", authRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/users", userRoutes);
 

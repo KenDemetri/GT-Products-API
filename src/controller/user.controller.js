@@ -1,11 +1,6 @@
-import { createUser as createUserService, getUserById as getUserByIdService, getAllUsers as getAllUsersService } from '../service/user.service.js';
+import { getUserById as getUserByIdService, getAllUsers as getAllUsersService } from '../service/user.service.js';
 import { ApiResponse } from '../utils/ApiResponse.js';
 import asyncHandler from '../utils/asyncHandler.js';
-
-export const createUser = asyncHandler(async (req, res) => {
-  const user = await createUserService(req.body);
-  res.status(201).json(new ApiResponse(true, 'User created successfully', user));
-});
 
 export const getUserById = asyncHandler(async (req, res) => {
   const user = await getUserByIdService(req.params.id);

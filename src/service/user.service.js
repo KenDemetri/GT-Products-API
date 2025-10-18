@@ -1,11 +1,16 @@
 import db from '../config/db.js';
 import { ApiError } from '../utils/ApiError.js';
+import bcrypt from 'bcrypt';
 
-export async function createUser(userData) {
+export async function registerUser(userData) {
+  const { username, email, password } = userData;
   try {
+    const saltRounds = 10;
+    const hashedPassword = await bcrypt.hash(password, saltRounds);
+
     const [result] = await db.query(
-      'INSERT INTO users (username, email) VALUES (?, ?)',
-      [userData.username, userData.email]
+      'INSERT INTO users (username, email, password) VALUES (?, ?, ?)',
+      [username, email, hashedPassword]
     );
     return await getUserById(result.insertId);
   } catch (err) {
@@ -15,16 +20,14 @@ export async function createUser(userData) {
     throw err;
   }
 }
-
 export async function getUserById(id) {
-  const [rows] = await db.query('SELECT * FROM users WHERE id = ?', [id]);
+  const [rows] = await db.query('SELECT id, username, email, createdAt FROM users WHERE id = ?', [id]);
   if (rows.length === 0) {
     throw new ApiError(404, 'User not found.');
   }
   return rows[0];
 }
-
 export async function getAllUsers() {
-  const [rows] = await db.query('SELECT * FROM users');
+  const [rows] = await db.query('SELECT id, username, email, createdAt FROM users');
   return rows;
 }

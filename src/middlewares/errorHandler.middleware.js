@@ -1,4 +1,4 @@
-import ApiError from "../utils/ApiError.js";
+import { ApiError } from "../utils/ApiError.js";
 
 export default function errorHandler(err, req, res, next) {
     const statusCode = err.statusCode || 500;
