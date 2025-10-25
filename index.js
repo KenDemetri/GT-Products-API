@@ -6,6 +6,7 @@ import config from "./src/config/index.js";
 import { testConnection } from "./src/config/db.js";
 
 import postRoutes from "./src/routes/post.routes.js";
+import photoRoutes from "./src/routes/photo.routes.js";
 import commentRoutes from "./src/routes/comment.routes.js";
 import userRoutes from "./src/routes/user.routes.js";
 import authRoutes from "./src/routes/auth.routes.js";
@@ -17,6 +18,9 @@ const nodeEnv = config.nodeEnv;
 
 if (nodeEnv === "development") app.use(morgan("dev"));
 app.use(express.json());
+
+// Serve uploaded files
+app.use('/uploads', express.static('uploads'));
 
 let products = [
   { id: 1, name: "Laptop", price: 1000 },
@@ -53,6 +57,7 @@ app.delete("/api/products/:id", (req, res) => {
 });
 
 app.use("/api/posts", postRoutes);
+app.use('/api/photos', photoRoutes);
 app.use("/api/auth", authRoutes);
 app.use("/api/comments", commentRoutes);
 app.use("/api/users", userRoutes);
