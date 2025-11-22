@@ -48,6 +48,15 @@ const swaggerOptions = {
       version: config.apiVersion,
       description: 'API documentation for GT-Products-API'
     },
+    components: {
+      securitySchemes: {
+        BearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT'
+        }
+      }
+    },
     servers: [
       { url: `http://localhost:${port}/api/${config.apiVersion}` }
     ]
@@ -103,5 +112,6 @@ app.use(errorHandler);
 
 app.listen(port, () => {
   console.log(`🚀 Server running on http://localhost:${port}`);
+  console.log(`📚 Swagger UI available at http://localhost:${port}/api-docs`);
   testConnection();
 });

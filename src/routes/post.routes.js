@@ -17,6 +17,8 @@ const router = Router();
  *   post:
  *     tags: [Posts]
  *     summary: Create a new post (authenticated)
+ *     security:
+ *       - BearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -70,6 +72,8 @@ router.get('/:id', getPostById);
  *   put:
  *     tags: [Posts]
  *     summary: Update a post (owner only)
+ *     security:
+ *       - BearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id
@@ -99,6 +103,8 @@ router.put('/:id', authMiddleware, updatePost);
  *   delete:
  *     tags: [Posts]
  *     summary: Delete a post (owner only)
+ *     security:
+ *       - BearerAuth: []
  *     parameters:
  *       - in: path
  *         name: id

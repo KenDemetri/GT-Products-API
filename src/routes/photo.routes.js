@@ -20,6 +20,8 @@ router.post('/upload', upload.single('photo'), photoController.uploadPhoto);
  *     tags:
  *       - Photos
  *     summary: Upload a photo (multipart/form-data)
+ *     security:
+ *       - BearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
